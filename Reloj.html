@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reloj Digital Extra Grande</title>
+<style>
+    /* Fuente moderna */
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+    /* Fondo local (azul fuerte) */
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: url('fondo.png') no-repeat center center/cover;
+        font-family: 'Orbitron', sans-serif;
+        color: #FFFFFF; /* blanco para contraste */
+    }
+
+    /* Reloj completamente transparente y muy grande */
+    .clock {
+        text-align: center;
+        font-size: 10em; /* aún más grande */
+        letter-spacing: 10px;
+        background: none; /* completamente transparente */
+    }
+
+    .date {
+        font-size: 3em; /* más grande */
+        letter-spacing: 5px;
+        margin-top: 30px;
+        background: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="clock-container">
+    <div class="clock" id="clock">00:00:00</div>
+    <div class="date" id="date">DD/MM/YYYY</div>
+</div>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    // Hora
+    let hours = now.getHours().toString().padStart(2, '0');
+    let minutes = now.getMinutes().toString().padStart(2, '0');
+    let seconds = now.getSeconds().toString().padStart(2, '0');
+    document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+
+    // Fecha
+    let day = now.getDate().toString().padStart(2, '0');
+    let month = (now.getMonth() + 1).toString().padStart(2, '0');
+    let year = now.getFullYear();
+    document.getElementById('date').textContent = `${day}/${month}/${year}`;
+}
+
+// Actualizar cada segundo
+setInterval(updateClock, 1000);
+
+// Inicializar reloj
+updateClock();
+</script>
+
+</body>
+</html>
